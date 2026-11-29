@@ -45,6 +45,28 @@ variables {
   }
 }
 
+run "test_dns_endpoint_closed_by_default" {
+  command = plan
+
+  assert {
+    condition     = output.private_cluster_config.dns_endpoint_external_access == false
+    error_message = "The DNS endpoint must be closed to outside traffic by default."
+  }
+}
+
+run "test_dns_endpoint_open_when_asked" {
+  command = plan
+
+  variables {
+    dns_endpoint_external_access = true
+  }
+
+  assert {
+    condition     = output.private_cluster_config.dns_endpoint_external_access == true
+    error_message = "dns_endpoint_external_access = true must open the DNS endpoint."
+  }
+}
+
 run "test_private_nodes" {
   command = plan
 
