@@ -69,6 +69,12 @@ variable "authorized_networks" {
   default = []
 }
 
+variable "dns_endpoint_external_access" {
+  description = "Let people and pipelines outside the VPC reach the control plane through its DNS endpoint. Access is checked by IAM (the caller needs a role such as roles/container.developer), so no IP allow list is needed. Use it for kubectl from CI or a laptop; leave false when the cluster is reached only from inside the VPC."
+  type        = bool
+  default     = false
+}
+
 variable "release_channel" {
   description = "GKE release channel: RAPID, REGULAR or STABLE."
   type        = string

@@ -78,3 +78,8 @@ output "deletion_protection" {
   description = "Whether Terraform is prevented from destroying the cluster (on in prod unless deletion_protection overrides it). Null when create is false."
   value       = var.create ? local.deletion_protection : null
 }
+
+output "dns_endpoint" {
+  description = "DNS name of the control plane endpoint, for kubectl through IAM. Reachable from outside the VPC only when dns_endpoint_external_access is true. Null when create is false."
+  value       = var.create ? module.this[0].endpoint_dns : null
+}

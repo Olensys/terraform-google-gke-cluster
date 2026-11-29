@@ -44,6 +44,8 @@ locals {
 
     public_cidrs_access_enabled = false
     authorized_networks         = var.authorized_networks
+
+    dns_endpoint_external_access = var.dns_endpoint_external_access
   }
 }
 
@@ -71,8 +73,8 @@ module "this" {
   # Always render master_authorized_networks_config; without this an empty list leaves the endpoint open.
   gcp_public_cidrs_access_enabled = local.private_cluster_config.public_cidrs_access_enabled
 
-  # DNS-based endpoint stays closed to external traffic (the provider default, set explicitly).
-  dns_allow_external_traffic = false
+  # The DNS endpoint is closed to outside traffic unless dns_endpoint_external_access is true.
+  dns_allow_external_traffic = local.private_cluster_config.dns_endpoint_external_access
 
   release_channel       = var.release_channel
   datapath_provider     = var.datapath_provider
